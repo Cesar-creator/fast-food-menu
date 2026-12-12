@@ -22,7 +22,7 @@ export class MenuService {
             id: 2,
             name: 'Hamburguesa de Pollo',
             description: 'Pollo desmechado, queso, jamón lechuga, tomate, cebolla grillé y papas a la francesa',
-            price: 18000,
+            price: 20000,
             image: 'no-image.png'
           },
           {
@@ -232,7 +232,7 @@ export class MenuService {
             id: 3,
             name: 'Salchipapa Americano Especial',
             description: 'Salchicha americana, pollo desmechado, maíz tierno, tocineta, queso tajado, lechuga y papa amarilla - criolla.',
-            price: 28000,
+            price: 30000,
             image: 'no-image.png'
           },
           {
@@ -386,7 +386,7 @@ export class MenuService {
             id: 5,
             name: 'Papas Locas',
             description: 'Carne en trocitos, maíz tierno, pollo desmechado, salchicha zenú, queso tajado, tocineta, cebolla grillé y papa a la francesa.',
-            price: 26000,
+            price: 28000,
             image: 'papas-locas.jpeg'
           },
           {
