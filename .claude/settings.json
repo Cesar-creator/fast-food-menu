@@ -3,7 +3,8 @@
     "allow": [
       "Skill(artifact-design)",
       "Skill(artifact-design:*)",
-      "WebFetch(domain:claude.ai)"
+      "WebFetch(domain:claude.ai)",
+      "Bash(npx --yes qrcode -t svg -o qr-villaburger.svg \"https://fast-food-menu-eta.vercel.app/\")"
     ]
   }
 }
