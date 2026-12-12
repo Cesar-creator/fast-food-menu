@@ -18,6 +18,10 @@ export class MenuComponent implements OnInit, OnDestroy {
   modalImageSrc: string | null = null;
   modalImageName: string = '';
   private observer!: IntersectionObserver;
+  // Mientras dura el scroll suave iniciado por un clic en la barra, el observer no
+  // cambia la categoría activa (evita que el chip "parpadee" por las secciones intermedias).
+  private navScrollLock = false;
+  private navScrollTimer?: ReturnType<typeof setTimeout>;
 
   private readonly categoryColors: Record<string, [string, string]> = {
     hamburguesas:    ['#b85c1a', '#5a2200'],
@@ -41,6 +45,7 @@ export class MenuComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.observer?.disconnect();
+    clearTimeout(this.navScrollTimer);
     document.body.style.overflow = '';
   }
 
@@ -68,6 +73,7 @@ export class MenuComponent implements OnInit, OnDestroy {
   private setupIntersectionObserver(): void {
     this.observer = new IntersectionObserver(
       (entries) => {
+        if (this.navScrollLock) return;
         for (const entry of entries) {
           if (entry.isIntersecting) {
             this.activeCategory = entry.target.id;
@@ -88,6 +94,26 @@ export class MenuComponent implements OnInit, OnDestroy {
 
   onCategorySelected(id: string): void {
     this.activeCategory = id;
+    this.navScrollLock = true;
+    this.releaseNavScrollLock(300); // por si el clic no genera scroll (ya estaba en esa sección)
+  }
+
+  /** Libera el bloqueo cuando el scroll suave termina (sin eventos de scroll durante 150 ms). */
+  @HostListener('window:scroll')
+  onWindowScroll(): void {
+    if (this.navScrollLock) this.releaseNavScrollLock(150);
+  }
+
+  /** Si el usuario toma el control (rueda o dedo), el bloqueo se libera de inmediato. */
+  @HostListener('window:wheel')
+  @HostListener('window:touchstart')
+  onUserScrollIntent(): void {
+    if (this.navScrollLock) this.releaseNavScrollLock(0);
+  }
+
+  private releaseNavScrollLock(delay: number): void {
+    clearTimeout(this.navScrollTimer);
+    this.navScrollTimer = setTimeout(() => (this.navScrollLock = false), delay);
   }
 
   getImagePath(img?: string): string {

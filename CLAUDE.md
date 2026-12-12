@@ -43,6 +43,10 @@ Angular 19 single-page digital menu (UI text is in Spanish). All components are 
 - Real images are clickable and open a full-screen modal (closes on Escape; the modal sets `body` overflow to hidden).
 - `placeholder.svg` is only used by `onImageError` when a referenced file fails to load (e.g. a typo in the filename).
 
+**Seasonal decoration (Christmas):** `SnowComponent` (`<app-snow>` in `app.component.html`) is a fixed canvas overlay (z-index 90, under the sticky nav at 100) that runs outside the Angular zone and is disabled under `prefers-reduced-motion`. The light garland is the `.header::before` block in `header.component.scss`, and the badge text in `header.component.html` also says "Feliz Navidad". To end the season, remove `<app-snow>` plus those two header bits.
+
+**Nav/scroll behavior to keep in mind:** a click on a category chip sets `navScrollLock` in `MenuComponent` so the observer doesn't flip the active chip through intermediate sections during the smooth scroll (released ~150ms after scrolling stops, or on wheel/touch). `CategoryNavComponent` re-centers the active chip horizontally on `activeId` change and computes the scroll offset from the real nav height.
+
 **Other hardcoded content:** the floating WhatsApp order button (`wa.me/...` number) is in `menu.component.html`.
 
 **Deployment:** Vercel (`vercel.json` rewrites all paths to `index.html`). The app is deployed as a static Angular build; `dist/` is gitignored. `qr-villaburger.svg` at the root is a QR code pointing to the deployed site.

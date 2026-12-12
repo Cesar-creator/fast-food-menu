@@ -1,5 +1,5 @@
-<nav class="cat-nav">
-  <div class="cat-nav__track">
+<nav class="cat-nav" #nav>
+  <div class="cat-nav__track" #track>
     @for (cat of categories; track cat.id) {
       <button
         class="cat-nav__btn"

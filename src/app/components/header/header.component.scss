@@ -17,6 +17,24 @@
     background: linear-gradient(90deg, transparent, var(--brand), transparent);
   }
 
+  // 🎄 Guirnalda navideña: luces que parpadean alternadas. Quitar este bloque y el de @keyframes twinkle para desactivarla.
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 14px;
+    background:
+      radial-gradient(circle at 50% 50%, #e63946 0 4px, transparent 5px) 0 0 / 72px 14px repeat-x,
+      radial-gradient(circle at 50% 50%, #f5c200 0 4px, transparent 5px) 18px 0 / 72px 14px repeat-x,
+      radial-gradient(circle at 50% 50%, #4e9e5a 0 4px, transparent 5px) 36px 0 / 72px 14px repeat-x,
+      radial-gradient(circle at 50% 50%, #3fa7ff 0 4px, transparent 5px) 54px 0 / 72px 14px repeat-x;
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.35));
+    animation: twinkle 2.4s ease-in-out infinite;
+    pointer-events: none;
+  }
+
   &__badge {
     display: inline-flex;
     align-items: center;
@@ -66,6 +84,15 @@
     background: radial-gradient(ellipse, rgba(245, 194, 0, 0.10) 0%, transparent 70%);
     pointer-events: none;
   }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header::before { animation: none; }
 }
 
 @keyframes fadeDown {

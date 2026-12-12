@@ -1,0 +1,13 @@
+:host {
+  position: fixed;
+  inset: 0;
+  // Por encima del contenido y debajo de la barra de categorías (100), el botón de WhatsApp (999) y el modal (1100)
+  z-index: 90;
+  pointer-events: none;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
